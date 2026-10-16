@@ -56,7 +56,7 @@ export class Hud {
       <header class="hud-top">
         <div class="glass pill brand">
           <span class="logo" aria-hidden="true"></span>
-          <span class="brand-text"><strong>${title}</strong><span class="sub">${subtitle}</span></span>
+          <span class="brand-text"><strong data-title></strong><span class="sub" data-subtitle></span></span>
           <span class="divider"></span>
           <span class="time" data-time>Day</span>
         </div>
@@ -89,6 +89,9 @@ export class Hud {
       <div class="toast glass" role="status" aria-live="polite"></div>
       `,
     );
+    // User-visible strings go through textContent only, never innerHTML (XSS).
+    root.querySelector('[data-title]')!.textContent = title;
+    root.querySelector('[data-subtitle]')!.textContent = subtitle;
     const bar = root.querySelector<HTMLElement>('.hotbar')!;
     HOTBAR.forEach((id, i) => {
       const b = document.createElement('button');
