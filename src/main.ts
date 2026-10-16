@@ -48,6 +48,7 @@ class Game {
   private interacted = false;
   private slowFrames = 0;
   private seed: number;
+  private islandSize: number | undefined;
 
   constructor() {
     const canvas = document.getElementById('game') as HTMLCanvasElement;
@@ -68,6 +69,8 @@ class Game {
 
     const params = new URLSearchParams(location.search);
     this.seed = Number(params.get('seed')) || Math.floor(Math.random() * 1e6);
+    const size = Number(params.get('size'));
+    if (size) this.islandSize = Math.max(24, Math.min(160, Math.round(size)));
 
     const ui = document.getElementById('ui')!;
     this.hud = new Hud(
@@ -158,7 +161,7 @@ class Game {
     }
 
     const t0 = performance.now();
-    this.island = generateIsland({ seed });
+    this.island = generateIsland(this.islandSize ? { seed, size: this.islandSize } : { seed });
     const { world } = this.island;
     this.chunks = new ChunkRenderer(world);
     this.props = new PropRenderer(world);
