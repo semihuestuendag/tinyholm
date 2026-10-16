@@ -139,9 +139,13 @@ class Game {
 
   private load(seed: number) {
     this.seed = seed;
-    const url = new URL(location.href);
-    url.searchParams.set('seed', String(seed));
-    history.replaceState(null, '', url);
+    try {
+      const url = new URL(location.href);
+      url.searchParams.set('seed', String(seed));
+      history.replaceState(null, '', url);
+    } catch {
+      /* sandboxed frames may forbid history updates */
+    }
     document.querySelector('.brand-text .sub')!.textContent = `Island #${seed}`;
 
     // Tear down the previous island.
