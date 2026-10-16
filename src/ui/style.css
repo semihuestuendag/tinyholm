@@ -483,3 +483,7 @@ body.capture #loader {
 body.capture canvas#game {
   cursor: none;
 }
+body.capture #backdrop,
+body.capture #stars {
+  transition: none;
+}
