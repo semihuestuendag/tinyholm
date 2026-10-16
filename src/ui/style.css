@@ -473,3 +473,13 @@ body.touch .hotbar {
     -webkit-backdrop-filter: none;
   }
 }
+
+/* ---- Clip capture (dev only) ---------------------------------------- */
+body.capture #ui,
+body.capture #bubbles,
+body.capture #loader {
+  display: none;
+}
+body.capture canvas#game {
+  cursor: none;
+}

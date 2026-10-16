@@ -317,7 +317,32 @@ class Game {
 
   private frame() {
     this.clock.update();
-    const dt = Math.min(this.clock.getDelta(), 0.05);
+    this.tick(Math.min(this.clock.getDelta(), 0.05));
+  }
+
+  /** Capture mode (dev only): fixed-step rendering for the clip factory in scripts/clips. */
+  private capture: { orbit: number; center: boolean } | null = null;
+
+  startCapture(opts: { orbit?: number; center?: boolean; zoom?: number; time?: number; dayLength?: number } = {}) {
+    this.renderer.setAnimationLoop(null);
+    document.body.classList.add('capture');
+    this.capture = { orbit: opts.orbit ?? 0, center: opts.center ?? true };
+    if (opts.zoom) this.cam.zoom = this.cam.zoomTarget = opts.zoom;
+    if (opts.time !== undefined) this.sky.time = opts.time;
+    if (opts.dayLength) this.sky.dayLength = opts.dayLength;
+    this.resize();
+  }
+
+  captureStep(dt: number, frames = 1) {
+    for (let i = 0; i < frames; i++) this.tick(dt);
+  }
+
+  newIsland(seed: number) {
+    this.load(seed);
+    if (this.capture) this.cam.zoom = this.cam.zoomTarget;
+  }
+
+  private tick(dt: number) {
     this.time += dt;
 
     // Movement relative to the camera.
@@ -327,7 +352,11 @@ class Game {
     if (intent.lengthSq() > 0) this.firstInteraction();
     this.player.update(dt, move, this.input.consumeJump(), this.time);
 
-    this.cam.target.set(this.player.pos.x, this.player.pos.y, this.player.pos.z);
+    if (this.capture?.center) {
+      const w = this.island.world;
+      this.cam.target.set(w.sx / 2, this.island.params.baseLevel + 1, w.sz / 2);
+    } else this.cam.target.set(this.player.pos.x, this.player.pos.y, this.player.pos.z);
+    if (this.capture) this.cam.yawTarget += this.capture.orbit * dt;
     this.cam.update(dt);
     this.sky.update(dt);
     this.audio.day = 1 - this.sky.night;
@@ -357,6 +386,7 @@ class Game {
     this.renderer.render(this.scene, this.cam.camera);
 
     // Adaptive resolution: drop pixel ratio if we can't hold ~45fps.
+    if (this.capture) return;
     if (dt > 0.022) this.slowFrames++;
     else this.slowFrames = Math.max(0, this.slowFrames - 1);
     if (this.slowFrames > 90 && this.renderer.getPixelRatio() > 1) {
