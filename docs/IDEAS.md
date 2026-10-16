@@ -15,7 +15,8 @@ Ideas from the owner that are not yet decided. Decided items move to `docs/GAME_
   - Match-3 in the style of Candy Crush, themed on island resources.
   - A daily logic puzzle in the spirit of enclose.horse (same puzzle for everyone, one submission, shareable score).
   - Sokoban-style puzzles (reference: Handshakes: Hands On, which has a community level editor).
-  - A puzzle from an X post by @blakeir (post could not be opened from the cloud session; waiting for a screenshot).
+  - Block-placement puzzle (the game in the @blakeir X post is Block Blast: 8×8 grid, three pieces at a time, full rows and columns clear).
+    Twist: cleared rows turn into building material for your island. Daily mode uses one seed for everyone; endless mode uses a fair piece generator.
 - Island and character as a daily "avatar" you feed and grow.
 - Study these games for design lessons (owner suggested the REA reverse-engineering tool; see the note below).
 
@@ -23,3 +24,11 @@ Ideas from the owner that are not yet decided. Decided items move to `docs/GAME_
 REA ("Reverse Engineer Anything") is an MCP server that connects an agent to Hopper/Ghidra/IDA, JS/Electron, .NET, APK and browser analysis.
 Its own DISCLAIMER excludes copying proprietary software or reproducing protected code and assets.
 Plan: use design teardowns (playing, public talks, documenting mechanics) for other games; reserve REA for our own builds (bundle audit, the later Steam/Electron build, third-party SDK audits).
+
+## Note on the Block Blast teardown video (X post by @blakeir)
+A creator claims to have reverse engineered Block Blast. Claims shown in the video (not verified by us):
+- An on-device XGBoost model predicts each player's ad value from country, phone model, past ad revenue and settings such as vibration.
+- Difficulty is adjusted by that value. "Boost then kill" makes a run easier up to the player's average game length.
+- "High value ad harvest" and a "death algorithm" deal unplaceable pieces when an expensive ad is ready, then offer a revive ad.
+- After a revive the high score is secretly raised by 10%, and the minute of the forced loss is A/B tested.
+Tinyholm rule: none of this. Difficulty never depends on spending or ad value, pieces in daily mode come from one public seed, the piece generator is open source, scores are never altered.
