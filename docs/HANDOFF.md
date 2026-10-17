@@ -1,6 +1,6 @@
 # Tinyholm devir notları (handoff)
 
-Son güncelleme: 2026-10-17 · Sürüm: 0.6.0
+Son güncelleme: 2026-10-17 · Sürüm: 0.6.1
 Bu dosya, ilk bulut oturumunda (16–17 Ekim 2026) yapılan her şeyi, projenin bugünkü durumunu, açık kararları ve sonraki oturum için inceleme notlarını içerir. Kurallar için `CLAUDE.md`, sürüm geçmişi için `CHANGELOG.md`.
 
 ---
@@ -130,6 +130,13 @@ Kodlamaya başlamadan önce sırayla:
 5. Mac'te klip fabrikası için ffmpeg gerekir (`brew install ffmpeg`) ve Playwright'ın kendi tarayıcısı (`npx playwright install chromium`). Bulutta sistem Chromium'u kullanılıyordu.
 6. `clips/` ve `dist/` git'e girmez.
 7. Yerel kopyada `.claude/skills/` hazır gelir. Ek bir skill kurmadan önce kaynağını incele.
+8. **Sürüm etiketleri GitHub'da henüz yok.** Bulut oturumu git etiketlerini gönderemiyor (proxy 403). Mac'teki yerel oturumda ilk iş şunları çalıştır:
+   ```bash
+   for t in "v0.1.0 68fede4" "v0.1.1 bd5592b" "v0.2.0 4d5095d" "v0.3.0 db0f923" "v0.3.1 a62cc0f" "v0.4.0 e60158c" "v0.5.0 1fb0385" "v0.5.1 4a62961" "v0.6.0 3c04be5" "v0.6.1 main"; do
+     set -- $t; git tag -a "$1" "$2" -m "Tinyholm $1 (see CHANGELOG.md)"; done
+   git push origin --tags
+   ```
+   Sonraki sürümlerin etiketleri (0.6.1 ve sonrası) varsa CHANGELOG'daki tarihlere göre aynı şekilde eklenir.
 
 ## 8. Önerilen ilk çalışma bloğu (kararlardan sonra)
 1. `docs/GAME_DESIGN.md`: kararları yaz. Sprint panosunu güncelle (Crumble Isle ve blok kazmayı çıkar).

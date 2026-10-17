@@ -46,6 +46,6 @@ If unsure whether the current model is enough, say so and suggest the switch bef
 After every important change (feature, behavior change, design decision written to docs, dependency change, fix the owner would notice):
 1. Add an entry at the top of `CHANGELOG.md` (Keep a Changelog style, sections Added / Changed / Fixed / Removed / Docs). Use semantic versions; while pre-1.0, bump the minor for features or decisions and the patch for fixes and small docs.
 2. Set the same version in `package.json`.
-3. Commit, then create an annotated git tag `vX.Y.Z` and push both (`git push origin main --follow-tags`).
+3. Commit, then create an annotated git tag `vX.Y.Z` and push both (`git push origin main --follow-tags`). Cloud sessions cannot push tags (the git proxy answers 403); there, push the commit, say so in the reply, and let the next local session create and push the missing tags.
 4. In the Turkish reply to the owner, include a 2–4 line summary of the release notes.
 Small refactors and typo fixes can be batched into the next release.

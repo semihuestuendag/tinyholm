@@ -3,6 +3,10 @@
 All notable changes to Tinyholm. Newest first. Format inspired by Keep a Changelog; versions are semantic (pre-1.0: minor = features or decisions, patch = fixes and small docs).
 Every version has a matching git tag `vX.Y.Z`.
 
+## [0.6.1] - 2026-10-17
+### Docs
+- Release process: cloud sessions cannot push git tags (proxy 403), so tags v0.1.0–v0.6.1 are created and pushed from the first local session; the exact commands are in `docs/HANDOFF.md`, section 7.
+
 ## [0.6.0] - 2026-10-17
 ### Docs
 - `CLAUDE.md`: project rules for every agent session, including this release-notes process and a model-advice rule (Claude names the model to switch to before significant tasks).
