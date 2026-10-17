@@ -132,7 +132,7 @@ Kodlamaya başlamadan önce sırayla:
 7. Yerel kopyada `.claude/skills/` hazır gelir. Ek bir skill kurmadan önce kaynağını incele.
 8. **Sürüm etiketleri GitHub'da henüz yok.** Bulut oturumu git etiketlerini gönderemiyor (proxy 403). Mac'teki yerel oturumda ilk iş şunları çalıştır:
    ```bash
-   for t in "v0.1.0 68fede4" "v0.1.1 bd5592b" "v0.2.0 4d5095d" "v0.3.0 db0f923" "v0.3.1 a62cc0f" "v0.4.0 e60158c" "v0.5.0 1fb0385" "v0.5.1 4a62961" "v0.6.0 3c04be5" "v0.6.1 main"; do
+   for t in "v0.1.0 68fede4" "v0.1.1 bd5592b" "v0.2.0 4d5095d" "v0.3.0 db0f923" "v0.3.1 a62cc0f" "v0.4.0 e60158c" "v0.5.0 1fb0385" "v0.5.1 4a62961" "v0.6.0 3c04be5" "v0.6.1 $(git log -1 --format=%h --grep='(v0.6.1)')"; do
      set -- $t; git tag -a "$1" "$2" -m "Tinyholm $1 (see CHANGELOG.md)"; done
    git push origin --tags
    ```
