@@ -1,0 +1,54 @@
+# Changelog
+
+All notable changes to Tinyholm. Newest first. Format inspired by Keep a Changelog; versions are semantic (pre-1.0: minor = features or decisions, patch = fixes and small docs).
+Every version has a matching git tag `vX.Y.Z`.
+
+## [0.6.0] - 2026-10-17
+### Docs
+- `CLAUDE.md`: project rules for every agent session, including this release-notes process and a model-advice rule (Claude names the model to switch to before significant tasks).
+- `docs/HANDOFF.md`: full Turkish summary of everything done so far, current state, open decisions and review notes for the next session.
+- `docs/MASTER_PROMPT.md`: opening prompt for continuing the project in a new session (Claude desktop app, Code tab).
+- `CHANGELOG.md` created; earlier versions below were reconstructed from git history and tagged retroactively.
+### Changed
+- `package.json`: name `tinyholm`, version tracks this changelog.
+
+## [0.5.1] - 2026-10-16
+### Docs
+- `docs/IDEAS.md`: ideas backlog with the eight open decisions; new ideas (puzzles reachable from the main menu, a fair block-placement puzzle whose cleared rows become island building material, a daily seeded puzzle, a Finch-style daily avatar that never punishes absence).
+- Notes on the REA reverse-engineering tool (use for our own builds only) and on the Block Blast teardown video (a list of practices Tinyholm will never use).
+
+## [0.5.0] - 2026-10-16
+### Docs
+- `docs/research/round-2/`: eight research reports: world map and regions, living world and clock, fishing and boats, workshop and character creator, tooling and interior scale, audio, UI motion, brand.
+- `docs/design/scale-vs-reference.jpg`: the X reference island measured against our 32×32 island (reference ≈14–16 cells, character ≈1 cell tall; ours ≈0.62 cells tall).
+
+## [0.4.0] - 2026-10-16
+### Added
+- `?size=` URL parameter (24–160) for island size.
+- `docs/design/`: renders of one seed at sizes 32/48/64/96/128 and a close-up for character scale.
+
+## [0.3.1] - 2026-10-16
+### Fixed
+- Clip factory: day-to-night timing and CSS backdrop lag in capture mode; orbit framing (zoom 37) so the island fits 4:5.
+
+## [0.3.0] - 2026-10-16
+### Added
+- Clip factory (`npm run clips`): fixed-step capture mode in the game (`startCapture`, `captureStep`, `newIsland`), Playwright screenshots and ffmpeg H.264 output at 1080×1350, 30 fps. Recipes: orbit, daynight, seeds, village. Writes `clips/<date>/` with suggested captions.
+### Docs
+- Party-games and chat research.
+
+## [0.2.0] - 2026-10-16
+### Docs
+- `docs/ARCHITECTURE.md`: decision record (Cloudflare Workers + Durable Objects, R2, Supabase Frankfurt behind an API Worker, Paddle, guest tokens with claim on sign-up, degradation ladder, kill switches).
+- `docs/research/`: architecture, data/auth/payments, security, monetization and costs, X marketing.
+### Changed
+- Dependencies pinned to exact versions, install scripts disabled.
+- HUD text rendered with `textContent` only.
+
+## [0.1.1] - 2026-10-16
+### Fixed
+- Relative asset paths (`base: './'`) and guarded `history.replaceState` so the build runs inside sandboxed frames.
+
+## [0.1.0] - 2026-10-16
+### Added
+- First playable prototype: seeded procedural island (terraces, river with waterfall, pond, A* paths, village, tower), chunked voxel meshing with ambient occlusion, instanced low-poly props, orthographic isometric camera with springs, player physics with auto-hop and x-ray silhouette, villagers with speech bubbles, day/night cycle, synthesized SFX and generative kalimba music, glass HUD, touch joystick, block dig/place (to be replaced by the catalog and terraforming tools).
