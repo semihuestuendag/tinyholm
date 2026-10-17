@@ -3,6 +3,14 @@
 All notable changes to Tinyholm. Newest first. Format inspired by Keep a Changelog; versions are semantic (pre-1.0: minor = features or decisions, patch = fixes and small docs).
 Every version has a matching git tag `vX.Y.Z`.
 
+## [0.6.2] - 2026-10-17
+### Docs
+- `docs/PLATFORM.md`: platform plan. No third-party engine (Three.js plus our own runtime); how the site and the game run today and after the backend; one-runtime-many-shells cross-platform plan (PWA, Electron for Steam, Capacitor for mobile); Studio developer panel spec; clip factory v2 design; engineering infrastructure that needs no cloud account; open questions for the owner.
+- Business plan artifact revised: ad plots, rewarded ads, sponsored regions and portals removed; revenue scenarios recomputed for Tinyholm+ plus a fixed-price cosmetic shop (base-case break-even moves from about 1,000 to about 1,700 MAU); X hooks and timeline updated.
+- Known gap recorded: `scripts/clips/` was never committed because the `.gitignore` rule `clips/` also matched it; `npm run clips` fails until the renderer is restored or rebuilt.
+### Fixed
+- Git tags v0.1.0 to v0.6.1 created and pushed from the first local session (the cloud session could not push tags).
+
 ## [0.6.1] - 2026-10-17
 ### Docs
 - Release process: cloud sessions cannot push git tags (proxy 403), so tags v0.1.0–v0.6.1 are created and pushed from the first local session; the exact commands are in `docs/HANDOFF.md`, section 7.
