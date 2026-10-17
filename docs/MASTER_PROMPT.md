@@ -15,11 +15,11 @@ Merhaba. Tinyholm projesine bu oturumda devam ediyoruz. Benimle Türkçe konuş;
 
 PROJE ÖZETİ:
 Tinyholm, tarayıcıda çalışan, şirin, izometrik low-poly bir voxel diorama oyunu. Her oyuncunun küçük bir adası ("kübümüz": deniz, kara, gökyüzü) var. Arkadaşlarla ada ziyareti, partiler ve mini oyunlar, balık tutma, çiftçilik, Sims gibi bir çekmeceyle (katalog) inşa ve arazi şekillendirme var; Minecraft tarzı kırma-yıkma yok. Nintendo kalitesinde his ve ses, Apple sadeliğinde arayüz, Lego gibi güvenilir bir oyuncak markası hedefi (Lego'nun görünümü veya adı olmadan). Adil model: Free ve Tinyholm+; reklam, kutu, oyun parası, suçluluk zamanlayıcısı ve sahte oyuncu yok.
-Teknoloji: Vite + TypeScript + Three.js (motor yok). Planlanan backend: Cloudflare Workers + Durable Objects, R2, Supabase (Frankfurt), Paddle. Şu an yalnızca istemci prototipi ve klip fabrikası var (v0.6.0).
+Teknoloji: Vite + TypeScript + Three.js (motor yok). Planlanan backend: Cloudflare Workers + Durable Objects, R2, Supabase (Frankfurt), Paddle. Şu an yalnızca istemci prototipi ve klip fabrikası var (v0.6.1).
 
 BU OTURUMDAKİ İLK İŞLERİN:
 1. Sistemi incele (HANDOFF.md, bölüm 7):
-   - npm install, typecheck, build.
+   - npm install, typecheck, build. Eksik git sürüm etiketlerini oluşturup gönder (HANDOFF.md, bölüm 7, madde 8).
    - Oyunu yerelde aç. Benimle birlikte sesleri, kamerayı, mobil görünümü ve gece-gündüzü test et.
    - Kodda bilinen sorunları doğrula: efektler müzikle aynı tonda değil; ada parça parça görünüyor; main.ts çok büyük; blok kazma geçici; gökyüzü renkleri RGB'de karışıyor.
    - Kısa bir durum raporu ver: neler çalışıyor, neler bozuk, neler riskli.
