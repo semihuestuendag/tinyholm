@@ -3,6 +3,12 @@
 All notable changes to Tinyholm. Newest first. Format inspired by Keep a Changelog; versions are semantic (pre-1.0: minor = features or decisions, patch = fixes and small docs).
 Every version has a matching git tag `vX.Y.Z`.
 
+## [0.6.3] - 2026-10-17
+### Docs
+- `docs/research/round-3/monetization-teardown.md`: design teardown of 19 comparable games and products (Animal Crossing and Pocket Camp, Hay Day, Stardew Valley, Palia, Sky, Habbo, Club Penguin, Toca Boca, Webfishing, Tiny Glade, Roblox, Minecraft, Fortnite, Finch, Pokemon Go and others): benchmarks, ten mechanics worth adopting, practices to reject, a Tinyholm+ feature list with a price test plan, a fixed-price shop catalog (no SKU under EUR 1.99), revised scenario assumptions and open questions.
+- Business plan artifact: revenue per payer restated net of 19% VAT and Paddle fees ($3.1 / $3.8 / $4.6 per payer-month); base-case break-even moves from about 1,700 to about 2,800 MAU; shop tiers updated to the report's catalog.
+- `docs/IDEAS.md`: open decision 9, crafting versus catalog (owner leaning toward the Sims-style drawer only).
+
 ## [0.6.2] - 2026-10-17
 ### Docs
 - `docs/PLATFORM.md`: platform plan. No third-party engine (Three.js plus our own runtime); how the site and the game run today and after the backend; one-runtime-many-shells cross-platform plan (PWA, Electron for Steam, Capacitor for mobile); Studio developer panel spec; clip factory v2 design; engineering infrastructure that needs no cloud account; open questions for the owner.
