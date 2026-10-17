@@ -10,6 +10,9 @@ Ideas from the owner that are not yet decided. Decided items move to `docs/GAME_
 5. Scale: A/B test with ~1.5× character/props, wider terraces, fewer trees (closer to the X reference).
 6. Zoom-out key: Tab, bottom-right button on phones.
 
+## Open decisions (added 2026-10-17)
+9. Crafting vs. catalog: drop Minecraft-style crafting (gather blocks, combine by recipe) entirely and make the Sims-style drawer (catalog) the only way to get building parts, furniture and tools. Owner's note: this is starting to feel like the right call; decision after reviewing the Pinterest reference boards. Implication if adopted (Claude's note, not decided): play (fishing, farming, parties, puzzles) earns materials or unlocks that are spent in the catalog; nothing in the catalog is bought with money except cosmetics.
+
 ## New ideas (2026-10-16, evening)
 - Puzzle games inside Tinyholm, reachable from the main menu without entering the island:
   - Match-3 in the style of Candy Crush, themed on island resources.
