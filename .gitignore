@@ -2,6 +2,12 @@ node_modules
 dist
 .DS_Store
 *.local
+.env
+.env.*
 
-# Generated video clips
-clips/
+# Local agent files (not part of the public project)
+.claude/
+CLAUDE.md
+
+# Generated video clips (root only; scripts/clips/ stays tracked)
+/clips/

@@ -2,6 +2,8 @@
 
 A cozy, procedurally generated isometric voxel world that runs in the browser.
 
+Tinyholm is a free, non-commercial, open-source game. Anyone can play it for free in the browser, with no ads and no purchases. Source code is under the MIT License.
+
 ## Run
 
 ```bash
@@ -24,4 +26,7 @@ npm run build    # production bundle in dist/
 - `src/game/` player physics, iso camera, input, raycast, villagers
 - `src/audio/` fully synthesised sfx, ambience and generative music (no assets)
 - `src/ui/` HUD and styles
-- `.claude/skills/` vendored, reviewed agent skills (see `SOURCES.md`)
+
+## License
+
+[MIT](LICENSE)

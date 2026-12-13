@@ -1,6 +1,6 @@
 # Tinyholm: Threat Model and Security, Abuse and Compliance Plan
 
-*Prepared 2026-10-16 for the solo founder (Cologne, DE). This is defensive planning for our own product. The legal sections summarise the law; they are not legal advice. Have a German IT/media lawyer review section 5 before the first public launch and again before payments go live.*
+*Prepared 2026-10-16 for the solo founder (DE). This is defensive planning for our own product. The legal sections summarise the law; they are not legal advice. Have a German IT/media lawyer review section 5 before the first public launch and again before payments go live.*
 
 **Evidence tags**
 - **[V]**: confirmed by a primary or official source (statute text, regulator, or vendor's own docs) as it appeared in search results. WebFetch was not used, so a [V] claim was confirmed from a primary-source snippet, not a full read of the page.
@@ -55,7 +55,6 @@
 - `src/ui/hud.ts` uses `innerHTML` with internal constants. That is safe today. **It becomes an XSS hole as soon as any nickname, island name, or chat string goes through it.** Add a lint rule (`no-unsanitized` or a custom ESLint rule) now and render all user-generated content (UGC) with `textContent`. [V: repo, I]
 - `src/main.ts` exposes `window.game` only behind `import.meta.env.DEV`. That is correct. Keep every debug or cheat hook behind compile-time `DEV` flags so it is stripped from production builds. [V: repo]
 - The most recent commit mentions "sandboxed frames", which suggests a plan to embed on game portals. That changes `frame-ancestors`, cookie/storage behaviour, and age-rating needs; see open questions. [I]
-- `.claude/skills/` contains vendored third-party agent skills. Treat these as supply-chain inputs: review diffs before updating, as the existing `SOURCES.md` already implies. [I]
 
 ### 0.4 Time-critical external changes
 - **2026-10-30, two weeks from now:** Supabase stops auto-exposing new `public` tables to the Data API in existing projects. New tables will need an explicit `GRANT`. Existing tables keep their grants. Write migrations with explicit GRANTs from day one. [V] (Supabase changelog)

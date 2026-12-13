@@ -3,6 +3,17 @@
 All notable changes to Tinyholm. Newest first. Format inspired by Keep a Changelog; versions are semantic (pre-1.0: minor = features or decisions, patch = fixes and small docs).
 Every version has a matching git tag `vX.Y.Z`.
 
+## [0.7.0] - 2026-12-13
+### Changed
+- Direction: Tinyholm is a free, non-commercial, open-source game. README states this.
+- `.gitignore`: `clips/` now matches only the repo root, so `scripts/clips/` can be tracked; local agent files and `.env*` are ignored.
+
+### Added
+- `LICENSE` (MIT).
+
+### Removed
+- Vendored third-party agent skills, local agent instruction files, the session opening prompt and the two monetization reports (they described a paid model and were removed from the public tree).
+
 ## [0.6.3] - 2026-10-17
 ### Docs
 - `docs/research/round-3/monetization-teardown.md`: design teardown of 19 comparable games and products (Animal Crossing and Pocket Camp, Hay Day, Stardew Valley, Palia, Sky, Habbo, Club Penguin, Toca Boca, Webfishing, Tiny Glade, Roblox, Minecraft, Fortnite, Finch, Pokemon Go and others): benchmarks, ten mechanics worth adopting, practices to reject, a Tinyholm+ feature list with a price test plan, a fixed-price shop catalog (no SKU under EUR 1.99), revised scenario assumptions and open questions.

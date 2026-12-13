@@ -1,7 +1,7 @@
 # Tinyholm devir notları (handoff)
 
 Son güncelleme: 2026-10-17 · Sürüm: 0.6.1
-Bu dosya, ilk bulut oturumunda (16–17 Ekim 2026) yapılan her şeyi, projenin bugünkü durumunu, açık kararları ve sonraki oturum için inceleme notlarını içerir. Kurallar için `CLAUDE.md`, sürüm geçmişi için `CHANGELOG.md`.
+Bu dosya, ilk bulut oturumunda (16–17 Ekim 2026) yapılan her şeyi, projenin bugünkü durumunu, açık kararları ve sonraki oturum için inceleme notlarını içerir. Sürüm geçmişi için `CHANGELOG.md`.
 
 ---
 
@@ -34,10 +34,9 @@ Bu dosya, ilk bulut oturumunda (16–17 Ekim 2026) yapılan her şeyi, projenin 
 4. **Ada boyutu karşılaştırması (v0.4.0):** `?size=` parametresi; 32, 48, 64, 96 ve 128 renderları `docs/design/` altında.
 5. **İkinci araştırma turu (v0.5.0):** `docs/research/round-2/` altında 8 rapor. Referans adanın ölçümü.
 6. **Fikir listesi (v0.5.1):** `docs/IDEAS.md`. REA aracı ve Block Blast videosu notları.
-7. **Devir dosyaları (v0.6.0):** `CLAUDE.md`, bu dosya, `docs/MASTER_PROMPT.md`, `CHANGELOG.md` ve sürüm etiketleri.
+7. **Devir dosyaları (v0.6.0):** bu dosya, `CHANGELOG.md` ve sürüm etiketleri.
 
 Ayrıca:
-- Repo `.claude/skills/` altında 30 incelenmiş skill içeriyor (UI, animasyon, Three.js, pazarlama, SEO, X). Kaynakları `SOURCES.md`'de.
 - Bağımlılıklar tam sürüme sabitli, kurulum scriptleri kapalı.
 
 ## 3. Verilmiş kararlar
@@ -111,7 +110,7 @@ Bunlardan ayrı bekleyenler:
 ## 7. Sonraki oturum için inceleme notları
 Kodlamaya başlamadan önce sırayla:
 1. `npm install && npm run typecheck && npm run build`. Tip hatası olmamalı. Paket boyutu gzip ile yaklaşık 170 KB civarındaydı.
-2. `npm run dev` ile oyunu Mac'te aç ve gerçekten oyna:
+2. `npm run dev` ile oyunu yerel makinede aç ve gerçekten oyna:
    - **Sesler** bulutta hiç test edilemedi. Hoparlörle dinle, efektlerin müzikle uyumsuzluğunu doğrula.
    - Kameranın döndürme ve yakınlaştırma hissini dene.
    - Telefon görünümü ve dokunmatik kontrolleri dene.
@@ -127,10 +126,9 @@ Kodlamaya başlamadan önce sırayla:
    - CI yok. GitHub Actions ile her push'ta typecheck ve build çalışmalı.
    - Backend yok. Hesaplar açılınca Cloudflare deploy pipeline'ı kurulacak.
    - Hata ve harcama alarmları yok.
-5. Mac'te klip fabrikası için ffmpeg gerekir (`brew install ffmpeg`) ve Playwright'ın kendi tarayıcısı (`npx playwright install chromium`). Bulutta sistem Chromium'u kullanılıyordu.
+5. Yerel makinede klip fabrikası için ffmpeg gerekir (`brew install ffmpeg`) ve Playwright'ın kendi tarayıcısı (`npx playwright install chromium`). Bulutta sistem Chromium'u kullanılıyordu.
 6. `clips/` ve `dist/` git'e girmez.
-7. Yerel kopyada `.claude/skills/` hazır gelir. Ek bir skill kurmadan önce kaynağını incele.
-8. **Sürüm etiketleri GitHub'da henüz yok.** Bulut oturumu git etiketlerini gönderemiyor (proxy 403). Mac'teki yerel oturumda ilk iş şunları çalıştır:
+8. **Sürüm etiketleri GitHub'da henüz yok.** Bulut oturumu git etiketlerini gönderemiyor (proxy 403). Yerel oturumda ilk iş şunları çalıştır:
    ```bash
    for t in "v0.1.0 68fede4" "v0.1.1 bd5592b" "v0.2.0 4d5095d" "v0.3.0 db0f923" "v0.3.1 a62cc0f" "v0.4.0 e60158c" "v0.5.0 1fb0385" "v0.5.1 4a62961" "v0.6.0 3c04be5" "v0.6.1 $(git log -1 --format=%h --grep='(v0.6.1)')"; do
      set -- $t; git tag -a "$1" "$2" -m "Tinyholm $1 (see CHANGELOG.md)"; done

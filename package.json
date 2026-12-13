@@ -1,7 +1,8 @@
 {
   "name": "tinyholm",
   "private": true,
-  "version": "0.6.3",
+  "version": "0.7.0",
+  "license": "MIT",
   "type": "module",
   "scripts": {
     "dev": "vite",

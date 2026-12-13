@@ -1,6 +1,6 @@
 # Tinyholm: data, authentication and payments layer
 
-Research date: 2026-10-16. Author role: senior backend engineer. Audience: solo founder, Cologne (EU, GDPR), budget-conscious.
+Research date: 2026-10-16. Author role: senior backend engineer. Audience: solo founder (EU, GDPR), budget-conscious.
 
 **Evidence tags**
 - **[V]** Vendor/primary: the claim appeared on the vendor's own domain (docs, pricing, changelog, legal page) in search results. WebFetch failed with DNS errors in this environment, so I only saw search-result snippets of those pages, not the full pages. Still re-check anything money-critical before you commit.

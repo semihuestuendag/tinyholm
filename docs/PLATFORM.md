@@ -36,7 +36,7 @@ Rule: never add a second runtime (no Unity for Steam, no Godot for mobile). One 
 3. Audio unlocks on the first gesture (browser autoplay rule); the music scheduler and SFX are synthesized on the fly.
 4. There is no server, no account, no save. Edits live in memory and vanish on reload. The "share" button composites the canvas and the CSS sky into a PNG for the Web Share API.
 
-The dev server is Vite (`npm run dev`, port 5173, `.claude/launch.json` starts it from the desktop app).
+The dev server is Vite (`npm run dev`, port 5173).
 
 ### Planned (see `docs/ARCHITECTURE.md`)
 
@@ -92,7 +92,7 @@ What it is: a Tweakpane panel drawn over the game, loaded as a separate JS chunk
 Access:
 
 - Development: `?studio=1` on localhost only (`import.meta.env.DEV`).
-- Production: the API returns `role: "owner"` for Semih's account; the client then loads the chunk. Even if someone forces the chunk to load, every Studio write that matters (publishing stamps, flags, moderation) goes through the API, which checks the role again. The overlay is a convenience, not a security boundary.
+- Production: the API returns `role: "owner"` for the owner's account; the client then loads the chunk. Even if someone forces the chunk to load, every Studio write that matters (publishing stamps, flags, moderation) goes through the API, which checks the role again. The overlay is a convenience, not a security boundary.
 
 Panels, in build order:
 
@@ -134,9 +134,9 @@ First step regardless of v2: change `.gitignore` to `/clips/` and try to recover
 2. **Encode in the browser with WebCodecs**, not screenshots: `VideoEncoder` (H.264 `avc1`, hardware or software) fed from the canvas frame by frame, muxed to MP4 with a small muxer library. Frame-exact, no dropped frames, several times faster than real time in headless Chromium. Fallback: `MediaRecorder` on `canvas.captureStream()` (real-time only, WebM) transcoded by ffmpeg.
 3. **Driver**: a Node script with Playwright launches headless Chromium, opens `http://localhost:5173/?capture=1`, calls `game.renderClip(recipe)`, downloads the MP4 blobs, and writes `clips/YYYY-MM-DD/<recipe>-<seed>-<aspect>.mp4` plus `captions.md` (hook sentence, first-reply link text, alt text). ffmpeg is used only for the fallback path and for optional cover frames.
 4. **Replay recipes (later)**: record real play sessions as input logs (the sim is deterministic with fixed steps), then re-render them with cinematic camera paths. Real building sessions become clips without acting.
-5. **Scheduling**: a nightly `launchd` job on the Mac (the machine is here and has the GPU), optional GitHub Actions job (ubuntu runner with Playwright Chromium and ffmpeg) when the Mac is off. Output lands in a review folder; the morning summary lists new clips and proposed captions.
+5. **Scheduling**: a nightly scheduled job on a local machine with a GPU, optional GitHub Actions job (ubuntu runner with Playwright Chromium and ffmpeg) when that machine is off. Output lands in a review folder; the morning summary lists new clips and proposed captions.
 6. **Captions**: generated from the recipe's hook template plus the latest `CHANGELOG.md` entry ("Day N: ..."), never fabricated numbers; the owner edits before posting.
-7. **Review**: Finder preview or a small local HTML gallery that shows each clip with its caption and a copy button. No upload anywhere until the owner posts.
+7. **Review**: File preview or a small local HTML gallery that shows each clip with its caption and a copy button. No upload anywhere until the owner posts.
 
 Targets: 9-second clip under 15 seconds of wall time per aspect ratio; a nightly batch of 4 recipes x 3 seeds x 3 aspects in under 10 minutes.
 
